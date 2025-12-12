@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartilla de Higiene Vocal - Prisontec</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0284c7; /* Azul corporativo */
+            --primary-dark: #0369a1;
+            --accent: #f59e0b; /* Naranja Energético */
+            --cool: #6366f1; /* Violeta Relax */
+            --bg-color: #f1f5f9;
+            --text-main: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --success: #10b981;
+            --danger: #ef4444;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #cbd5e1; /* Fondo externo más oscuro para resaltar el móvil */
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 420px;
+            background-color: #fafafa;
+            min-height: 100vh;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HERO HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+            padding: 40px 20px 30px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px -10px rgba(2, 132, 199, 0.5);
+        }
+
+        /* Decorative circles in header */
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .brand-tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 10px;
+            backdrop-filter: blur(4px);
+        }
+
+        header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-weight: 300;
+        }
+
+        /* TABS */
+        .nav-container {
+            padding: 0 15px;
+            margin-top: -25px;
+            z-index: 10;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: space-between;
+            background: var(--white);
+            padding: 8px;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px 0;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-item.active {
+            color: var(--white);
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* Colores dinámicos para los tabs activos */
+        .nav-item.active[data-tab="antes"] { background-color: var(--accent); }
+        .nav-item.active[data-tab="durante"] { background-color: var(--primary); }
+        .nav-item.active[data-tab="despues"] { background-color: var(--cool); }
+
+        /* CONTENT */
+        .content-area {
+            flex: 1;
+            padding: 25px 20px;
+            overflow-y: auto;
+        }
+
+        .section {
+            display: none;
+            animation: slideUp 0.4s ease-out;
+        }
+        .section.active { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            margin-bottom: 20px;
+        }
+        .section-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header p {
+            font-size: 13px;
+            color: var(--text-light);
+            margin: 5px 0 0 0;
+        }
+
+        /* EXERCISE CARDS */
+        .exercise-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: transform 0.2s;
+        }
+
+        .exercise-card:active {
+            transform: scale(0.98);
+        }
+
+        .icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        /* Card Colors based on context */
+        .antes-theme .icon-wrapper { background: #fff7ed; color: var(--accent); }
+        .despues-theme .icon-wrapper { background: #eef2ff; color: var(--cool); }
+
+        .card-content h3 {
+            margin: 0 0 4px 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .card-content p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+        .duration-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-top: 6px;
+            color: var(--text-light);
+        }
+
+        /* TRAFFIC LIGHT GRID */
+        .traffic-grid {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .traffic-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .traffic-card.green { border-bottom: 4px solid var(--success); }
+        .traffic-card.yellow { border-bottom: 4px solid var(--accent); }
+        .traffic-card.red { border-bottom: 4px solid var(--danger); }
+
+        .status-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        /* SOS BUTTON */
+        .sos-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 10px 20px -5px rgba(239, 68, 68, 0.4);
+            margin-top: 20px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .sos-btn:active { transform: scale(0.96); }
+        .sos-btn i { font-size: 20px; animation: pulse 1.5s infinite; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--white);
+            font-size: 11px;
+            color: var(--text-light);
+            border-top: 1px solid #f1f5f9;
+        }
+
+        /* Checkbox fake for interactivity */
+        .check-circle {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #cbd5e1;
+            border-radius: 50%;
+            margin-left: auto;
+        }
+        .exercise-card:active .check-circle {
+            background-color: var(--success);
+            border-color: var(--success);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <header>
+            <div class="brand-tag">PRISONTEC</div>
+            <h1>Training Vocal</h1>
+            <p>Tu coach de voz personal en el bolsillo</p>
+        </header>
+
+        <div class="nav-container">
+            <div class="nav-tabs">
+                <div class="nav-item active" data-tab="antes" onclick="switchTab('antes')">
+                    <i class="fa-solid fa-fire-flame-curved"></i> Antes
+                </div>
+                <div class="nav-item" data-tab="durante" onclick="switchTab('durante')">
+                    <i class="fa-solid fa-headset"></i> Durante
+                </div>
+                <div class="nav-item" data-tab="despues" onclick="switchTab('despues')">
+                    <i class="fa-solid fa-snowflake"></i> Después
+                </div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            
+            <!-- SECTION: ANTES (Warm Up) -->
+            <div id="antes" class="section active antes-theme">
+                <div class="section-header">
+                    <h2 style="color: var(--accent);"><i class="fa-solid fa-bolt"></i> Calentamiento</h2>
+                    <p>3 minutos para activar tu instrumento.</p>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-lungs"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Respiración "Globo"</h3>
+                        <p>Infla el abdomen, no el pecho.</p>
+                        <span class="duration-badge"><i class="fa-regular fa-clock"></i> 3 reps</span>
+                    </div>
+                    <div class="check-circle"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Vibración de Labios</h3>
+                        <p>Haz sonido de moto "Brrr" suave.</p>
+                        <span class="duration-badge"><i class="fa-regular fa-clock"></i> 30 seg</span>
+                    </div>
+                    <div class="check-circle"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-face-grimace"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Masticación "Mmm"</h3>
+                        <p>Mastica exagerado con sonido.</p>
+                        <span class="duration-badge"><i class="fa-regular fa-clock"></i> 30 seg</span>
+                    </div>
+                    <div class="check-circle"></div>
+                </div>
+
+                <div class="exercise-card" style="background: #ecfdf5; border: 1px solid #d1fae5;">
+                    <div class="icon-wrapper" style="background: #10b981; color: white;">
+                        <i class="fa-solid fa-glass-water"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 style="color: #047857;">Hidratación</h3>
+                        <p>Bebe 1 vaso de agua ahora.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: DURANTE (Traffic Light) -->
+            <div id="durante" class="section">
+                <div class="section-header">
+                    <h2 style="color: var(--primary);"><i class="fa-solid fa-traffic-light"></i> Semáforo Vocal</h2>
+                    <p>Guía rápida mientras estás en llamada.</p>
+                </div>
+
+                <div class="traffic-grid">
+                    <div class="traffic-card green">
+                        <div class="status-icon" style="background: var(--success);">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3>Permitido</h3>
+                        <p style="font-size: 12px; color: #64748b;">Beber sorbos pequeños de agua cada 15 min.</p>
+                    </div>
+
+                    <div class="traffic-card yellow">
+                        <div class="status-icon" style="background: var(--accent);">
+                            <i class="fa-solid fa-exclamation"></i>
+                        </div>
+                        <h3>Precaución</h3>
+                        <p style="font-size: 12px; color: #64748b;">Revisa tu postura. ¿Estás encorvado?</p>
+                    </div>
+
+                    <div class="traffic-card red">
+                        <div class="status-icon" style="background: var(--danger);">
+                            <i class="fa-solid fa-xmark"></i>
+                        </div>
+                        <h3>Prohibido</h3>
+                        <p style="font-size: 12px; color: #64748b;">Carraspear. Si tienes flema, tose fuerte una vez.</p>
+                    </div>
+                </div>
+
+                <button class="sos-btn" onclick="alert('¡Tip SOS! \n\nAprovecha cuando pongas al cliente en espera (HOLD) para bostezar grande con la boca cerrada. Esto baja la laringe y relaja instantáneamente.')">
+                    <i class="fa-solid fa-heart-pulse"></i> SOS: ¡Voz Cansada!
+                </button>
+            </div>
+
+            <!-- SECTION: DESPUES (Cool Down) -->
+            <div id="despues" class="section despues-theme">
+                <div class="section-header">
+                    <h2 style="color: var(--cool);"><i class="fa-solid fa-icicles"></i> Enfriamiento</h2>
+                    <p>Apaga tu voz antes de salir.</p>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-bed"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Bostezo Sonoro</h3>
+                        <p>Bosteza bajando el tono "Aaaah".</p>
+                        <span class="duration-badge"><i class="fa-regular fa-clock"></i> 3 reps</span>
+                    </div>
+                    <div class="check-circle"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-child-reaching"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Estiramiento Cuello</h3>
+                        <p>Oreja al hombro suavemente.</p>
+                        <span class="duration-badge"><i class="fa-regular fa-clock"></i> 10s c/lado</span>
+                    </div>
+                    <div class="check-circle"></div>
+                </div>
+
+                <div class="exercise-card" style="background: #fff1f2; border: 1px solid #ffe4e6;">
+                    <div class="icon-wrapper" style="background: #f43f5e; color: white;">
+                        <i class="fa-solid fa-ban-smoking"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 style="color: #be123c;">Reposo Total</h3>
+                        <p>No hables por 20 min al salir.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>
+            PRISONTEC Salud Ocupacional &copy; 2025
+        </footer>
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            // Remove active class from all tabs
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+
+            // Activate clicked tab
+            document.querySelector(`.nav-item[data-tab="${tabId}"]`).classList.add('active');
+            
+            // Show corresponding section
+            document.getElementById(tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
